@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "description": "A Föld háromdimenziós földgömbje nevezetes helyekkel: repüljön el egy helyre, és repüljön körül. Ingyenes, reklám és követés nélkül; internet nélkül is működik."
+  },
+  "app": {
+    "title": "A Föld bolygó"
+  },
+  "globe": {
+    "hint": "Húzással forgathatja a földgömböt; két ujjal vagy a görgővel közelebb hozhatja. Koppintson egy hely nevére, hogy odarepüljön.",
+    "places": "Helyek",
+    "canvas": "A Föld gömbje"
+  },
+  "status": {
+    "flying": "Repülés ide: {name}",
+    "loading": "Megnyitás: {name}",
+    "failed": "Nem sikerült megnyitni: „{name}”. Első alkalommal a programnak internet kell. Kérjük, próbálja újra, amikor van kapcsolat."
+  },
+  "place": {
+    "hint": "Húzással nézhet körül. Tartsa lenyomva az „Előre” vagy a „Hátra” gombot, hogy arra repüljön, amerre néz; koppintson egy piramis nevére, hogy odarepüljön. Minél közelebb van egy piramis, annál lassabban halad.",
+    "near": "Legközelebb: {name}",
+    "fly": "Szabad repülés",
+    "forward": "Előre",
+    "back": "Hátra",
+    "toGlobe": "Földgömb",
+    "card": "A helyről",
+    "monuments": "Piramisok",
+    "canvas": "A hely: {name}"
+  },
+  "places": {
+    "giza": {
+      "name": "Gízai piramisok",
+      "country": "Egyiptom",
+      "about": "Hufu, Hafré és Menkauré piramisát és a Nagy Szfinxet az egyiptomi Óbirodalom IV. dinasztiája idején építették. A nagy piramis, Hufu fáraó sírja, i. e. 2600 körül, mintegy 26 év alatt épült; több mint 3700 évig ez volt az ember alkotta legmagasabb építmény. Az ókori világ hét csodája közül ez a legrégebbi, és az egyetlen, amely nagyrészt épen maradt. Sima, fehér mészkőburkolatának nagy részét később elhordták, ezért ma az alatta lévő kő látszik. A három közül csak Hafré piramisának csúcsán maradt meg a burkolat; Menkauré piramisa a legkisebb.",
+      "photo": "A gízai piramisok a Nemzetközi Űrállomásról, 2012. július 25.",
+      "model": "A piramisok épen és simán, az építéskori magasságukkal látszanak: alapjuk a források szerint, oldaluk az égtájak szerint, helyük a Wikidata szerint. Hafré piramisának magasságát az alapjából és oldalai dőléséből számítottuk ki. A környező talaj sík sivatag; az ég, a nap, a pára és a színek díszítés. Templomok, kisebb piramisok és a Szfinx még nincsenek."
+    }
+  },
+  "monuments": {
+    "khufu": "Gízai nagy piramis",
+    "khafre": "Hafré-piramis",
+    "menkaure": "Menkauré-piramis"
+  },
+  "card": {
+    "monuments": "A piramisok",
+    "base": "Az alap oldala",
+    "sides": "Az alap oldalai",
+    "height": "Magasság az építéskor",
+    "heightWorked": "Magasság az építéskor (az alapból és a dőlésből számítva)",
+    "heightNow": "Mai magasság",
+    "slope": "Az oldalak dőlése",
+    "built": "Épült",
+    "metres": "{n} m",
+    "twoSides": "{a} × {b} m",
+    "dms": "{d}° {m}′ {s}″",
+    "circaBC": "i. e. {year} körül",
+    "model": "Mit mutat a modell",
+    "sources": "Források",
+    "version": "{date}-i változat",
+    "cites": "a cikk forrása: {works}",
+    "wikidata": "Wikidata: a piramisok helye",
+    "textLicence": "A kártya szövege saját, a fenti Wikipédia-cikkek alapján írtuk; CC BY-SA 4.0 licenc alatt felhasználható.",
+    "photoCredit": "Fotó: NASA, a Nemzetközi Űrállomás 32. expedíciójának legénysége ({id}).",
+    "photoPage": "A fotó oldala",
+    "photoRules": "A NASA képhasználati szabályai"
+  },
+  "menu": {
+    "open": "Menü",
+    "title": "Menü",
+    "language": "Nyelv"
+  },
+  "install": {
+    "title": "Telefonra vagy számítógépre",
+    "text": "A program alkalmazásként telepíthető: saját ikont kap, és internet nélkül is megnyílik.",
+    "button": "A program telepítése",
+    "ios": "iPhone-on és iPaden: koppintson a „Megosztás”, majd a „Főképernyőhöz adás” lehetőségre. A program saját ikont kap, és internet nélkül is megnyílik."
+  },
+  "about": {
+    "title": "Névjegy",
+    "text": "Ingyenes program a Földről és nevezetes helyeiről: repüljön a földgömb fölött egy helyre, és repüljön szabadon körülötte. Semmit sem küldünk sehová: nincs reklám, követés vagy fiók.",
+    "sources": "Források",
+    "map": "A Föld térképe: Solar System Scope, CC BY 4.0.",
+    "places": "A helyekről szóló számok és szövegek: Wikipédia-cikkek (a kártyák szövege saját, CC BY-SA 4.0 licenc alatt) és a Wikidata (CC0); minden kártya megnevezi a cikkeit.",
+    "earth": "A Föld mérete, a hely körüli méterekhez: NASA Planetary Fact Sheet.",
+    "photos": "Fotók: minden kártya megnevezi a fotóját és a szerzőjét.",
+    "decor": "Nem adatok alapján rajzolt: a földgömb körüli légköri fény; egy helyen az ég, a nap, a homok, a pára és a színek.",
+    "independent": "A program a NASA-tól és a Wikimedia Alapítványtól függetlenül készült; anyagaik használata nem jelenti, hogy támogatják.",
+    "madeBy": "Készítette: way1ong",
+    "links": {
+      "map": "Solar System Scope textúrák",
+      "licence": "CC BY 4.0",
+      "bySa": "CC BY-SA 4.0",
+      "earth": "NASA Planetary Fact Sheet",
+      "photoRules": "A NASA képhasználati szabályai"
+    }
+  },
+  "keys": "A nyílbillentyűk forgatják a nézetet; a plusz és a mínusz közelebb hozza és távolítja a földgömböt, egy helyen pedig előre és hátra repít.",
+  "update": {
+    "ready": "Megjelent az alkalmazás új verziója.",
+    "apply": "Frissítés"
+  },
+  "actions": {
+    "close": "Bezárás"
+  },
+  "no3d": "Ez a böngésző nem tud háromdimenziós képet rajzolni, ezért a földgömb és a helyek nem látszanak. A helyek kártyái lent találhatók."
+}

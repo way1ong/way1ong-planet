@@ -1,0 +1,36 @@
+/* Every colour of the screen lives here. The globe hangs in dark space; the places have their own daylight. */
+:root {
+  color-scheme: dark;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --bg: #04070c;
+  --panel: rgb(12 18 27 / 0.88);
+  --surface: #111a26;
+  --text: #eef3f8;
+  --muted: #aab8c6;
+  --line: #5a6e82;
+  --accent: #f2c46d;
+  --on-accent: #1d1406;
+  --focus: #f2c46d;
+  --backdrop: rgb(0 0 0 / 0.6);
+  --shadow: 0 6px 18px rgb(0 0 0 / 0.55);
+
+  /* The globe: the mark of a place on it, the thin air around it (a decoration, docs/SPEC.md). */
+  --marker: #f2c46d;
+  --marker-edge: #1d1406;
+  --air: #6fb2ff;
+
+  /* A place (a decoration, said so in the card): the sky from the top down to the horizon, the sand near and far,
+     the stone of the monuments, the sunlight and the light of the sky. */
+  --sky-top: #4f86bd;
+  --sky-horizon: #dcd3c1;
+  --sand: #d4b483;
+  --sand-far: #e2cfac;
+  --stone: #cdb48a;
+  --sunlight: #fff3dd;
+  --skylight: #9fbbe0;
+
+  /* The icon of the app. */
+  --icon-globe: #2f6ea3;
+  --icon-land: #4f8f5b;
+}

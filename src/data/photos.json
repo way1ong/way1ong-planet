@@ -1,0 +1,16 @@
+{
+  "about": "Photos of the places' cards: what each is, who made it and where it is published; the rules under which it is used. Read on 2026-11-28.",
+  "places": {
+    "giza": {
+      "file": "photo-giza-iss.jpg",
+      "id": "ISS032-E-9123",
+      "taken": "2012-07-25",
+      "says": "Astronaut photograph ISS032-E-9123 was acquired on July 25, 2012, with a Nikon D3X digital camera using an effective 1200 mm lens, and is provided by the ISS Crew Earth Observations experiment and Image Science & Analysis Laboratory, Johnson Space Center. The image was taken by the Expedition 32 crew.",
+      "page": "https://science.nasa.gov/earth/earth-observatory/pyramids-at-giza-egypt-79253/",
+      "original": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79253/ISS032-E-009123_lrg.jpg",
+      "rules": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "edited": "made smaller: 1440 × 960 → 1200 × 800",
+      "people": "none to be seen (taken from orbit)"
+    }
+  }
+}

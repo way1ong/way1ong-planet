@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "description": "A 3D globe of the Earth and its landmarks: fly to a place and around it. Free, no ads, no tracking; works without internet."
+  },
+  "app": {
+    "title": "Planet Earth"
+  },
+  "globe": {
+    "hint": "Drag to turn the globe; two fingers or the wheel bring it nearer. Tap the name of a place to fly there.",
+    "places": "Places",
+    "canvas": "The globe of the Earth"
+  },
+  "status": {
+    "flying": "Flying to: {name}",
+    "loading": "Opening: {name}",
+    "failed": "“{name}” could not be opened: the first time, the app needs the internet. Please try again when you are online."
+  },
+  "place": {
+    "hint": "Drag to look around. Hold “Forward” or “Back” to fly where you look; tap the name of a pyramid to fly to it. The nearer a pyramid, the slower.",
+    "near": "Nearest: {name}",
+    "fly": "Free flight",
+    "forward": "Forward",
+    "back": "Back",
+    "toGlobe": "Globe",
+    "card": "About the place",
+    "monuments": "Pyramids",
+    "canvas": "The place: {name}"
+  },
+  "places": {
+    "giza": {
+      "name": "Pyramids of Giza",
+      "country": "Egypt",
+      "about": "The pyramids of Khufu, Khafre and Menkaure and the Great Sphinx were built under the Fourth Dynasty of Egypt’s Old Kingdom. The Great Pyramid, the tomb of the pharaoh Khufu, was built around 2600 BC in about 26 years; for more than 3,700 years it was the tallest structure made by people. It is the oldest of the Seven Wonders of the Ancient World and the only one still largely intact. Most of its smooth white limestone casing was later taken away, so what is seen today is the stone beneath it. Khafre’s pyramid is the only one of the three that still has its casing at the top; Menkaure’s is the smallest.",
+      "photo": "The pyramids of Giza seen from the International Space Station, 25 July 2012.",
+      "model": "The pyramids are shown whole and smooth, as tall as when they were built: their bases as the sources give them, their sides along the cardinal directions, their places as Wikidata gives them. Khafre’s height is worked out from its base and the slope of its faces. The ground around them is a flat desert; the sky, the sun, the haze and the colours are a decoration. Temples, the smaller pyramids and the Sphinx are not shown yet."
+    }
+  },
+  "monuments": {
+    "khufu": "Great Pyramid of Giza",
+    "khafre": "Pyramid of Khafre",
+    "menkaure": "Pyramid of Menkaure"
+  },
+  "card": {
+    "monuments": "The pyramids",
+    "base": "Side of the base",
+    "sides": "Sides of the base",
+    "height": "Height when built",
+    "heightWorked": "Height when built, worked out from the base and the slope",
+    "heightNow": "Height now",
+    "slope": "Slope of the faces",
+    "built": "Built",
+    "metres": "{n} m",
+    "twoSides": "{a} × {b} m",
+    "dms": "{d}° {m}′ {s}″",
+    "circaBC": "around {year} BC",
+    "model": "What the model shows",
+    "sources": "Sources",
+    "version": "version of {date}",
+    "cites": "the article cites: {works}",
+    "wikidata": "Wikidata: the places of the pyramids",
+    "textLicence": "The text of this card is our own, written from the Wikipedia articles above; it may be reused under CC BY-SA 4.0.",
+    "photoCredit": "Photo: NASA, the Expedition 32 crew of the International Space Station ({id}).",
+    "photoPage": "The photo’s page",
+    "photoRules": "NASA’s rules for images"
+  },
+  "menu": {
+    "open": "Menu",
+    "title": "Menu",
+    "language": "Language"
+  },
+  "install": {
+    "title": "On your phone or computer",
+    "text": "The program can be installed like an app: it gets its own icon and opens without internet.",
+    "button": "Install the program",
+    "ios": "On iPhone and iPad: tap “Share”, then “Add to Home Screen”. The program gets its own icon and opens without internet."
+  },
+  "about": {
+    "title": "About",
+    "text": "A free program about the Earth and its landmarks: fly over the globe to a place and fly freely around it. Nothing is sent anywhere: no ads, no tracking, no account.",
+    "sources": "Sources",
+    "map": "Map of the Earth: Solar System Scope, CC BY 4.0.",
+    "places": "Numbers and texts about the places: Wikipedia articles (the texts of the cards are ours, under CC BY-SA 4.0) and Wikidata (CC0); each card names its articles.",
+    "earth": "The size of the Earth, for the metres around a place: NASA Planetary Fact Sheet.",
+    "photos": "Photos: each card names its photo and its author.",
+    "decor": "Not drawn from data: the glow of air round the globe; in a place, the sky, the sun, the sand, the haze and the colours.",
+    "independent": "The program is made independently of NASA and of the Wikimedia Foundation; using their materials does not mean that they endorse it.",
+    "madeBy": "Made by way1ong",
+    "links": {
+      "map": "Solar System Scope textures",
+      "licence": "CC BY 4.0",
+      "bySa": "CC BY-SA 4.0",
+      "earth": "NASA Planetary Fact Sheet",
+      "photoRules": "NASA’s rules for images"
+    }
+  },
+  "keys": "Arrow keys turn the view; plus and minus bring the globe nearer and farther, and in a place fly forward and back.",
+  "update": {
+    "ready": "A new version of the app is out.",
+    "apply": "Update"
+  },
+  "actions": {
+    "close": "Close"
+  },
+  "no3d": "This browser cannot draw 3D, so the globe and the places are not shown. The cards of the places are below."
+}
