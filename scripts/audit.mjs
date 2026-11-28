@@ -151,6 +151,8 @@ for (const [width, height] of SIZES) {
       for (const name of cut) note(where, `the name "${name}" is cut by the edge of the screen`);
       await page.locator('.top .icon-btn').first().click();
       await page.locator('dialog[open]').waitFor();
+      // The card opens at its top, with the name of the place in sight.
+      if (await page.locator('dialog[open]').evaluate((d) => d.scrollTop > 0)) note(where, 'the card opens scrolled down');
       await look(page, where, 'card');
       await page.keyboard.press('Escape');
       await page.locator('.top .icon-btn').nth(1).click();

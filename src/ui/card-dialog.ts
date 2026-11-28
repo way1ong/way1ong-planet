@@ -107,7 +107,9 @@ export function createCardDialog(): { el: HTMLDialogElement; open(d: Dict, lang:
         ),
       );
       if (!el.open) el.showModal();
-      close.focus();
+      // The card opens at its top: the photo and the text first. The cross there takes the focus.
+      el.scrollTop = 0;
+      el.querySelector<HTMLButtonElement>('.dialog__cross')?.focus({ preventScroll: true });
     },
   };
 }
