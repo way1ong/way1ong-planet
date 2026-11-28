@@ -21,7 +21,7 @@ export default defineConfig({
     modulePreload: { polyfill: false },
     assetsInlineLimit: oneFile ? 100_000_000 : 0,
     chunkSizeWarningLimit: 1500,
-    rollupOptions: oneFile ? { output: { inlineDynamicImports: true } } : {},
+    rollupOptions: oneFile ? { output: { codeSplitting: false } } : {},
   },
   test: {
     root: here('.'),

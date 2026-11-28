@@ -58,7 +58,7 @@
     "version": "{date}-i változat",
     "cites": "a cikk forrása: {works}",
     "wikidata": "Wikidata: a piramisok helye",
-    "textLicence": "A kártya szövege saját, a fenti Wikipédia-cikkek alapján írtuk; CC BY-SA 4.0 licenc alatt felhasználható.",
+    "textLicence": "A kártya szövege saját, a fenti Wikipédia-cikkek alapján írtuk; felhasználható a következő licenc alatt:",
     "photoCredit": "Fotó: NASA, a Nemzetközi Űrállomás 32. expedíciójának legénysége ({id}).",
     "photoPage": "A fotó oldala",
     "photoRules": "A NASA képhasználati szabályai"

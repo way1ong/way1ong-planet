@@ -10,6 +10,8 @@ export interface Stage {
   camera: THREE.PerspectiveCamera;
   /** Fits the picture to the canvas's size; true when the size has changed. */
   resize(): boolean;
+  /** The field of view across the shorter side of the screen, degrees. */
+  setFov(deg: number): void;
   /** A point of the scene on the screen, CSS px from the canvas corner; null — behind the camera. */
   onScreen(point: Vec3): { x: number; y: number } | null;
   /** A colour token of the screen (src/styles/tokens.css). */
@@ -34,6 +36,14 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
   const camera = new THREE.PerspectiveCamera(PLANET.fovDeg, 1, 0.001, 100);
   const css = getComputedStyle(canvas);
   let size = { w: 0, h: 0 };
+  let across: number = PLANET.fovDeg;
+  const fit = () => {
+    camera.aspect = size.w / Math.max(1, size.h);
+    // The field of view is set across the shorter side; three.js wants it from top to bottom.
+    const half = Math.tan((across * Math.PI) / 360);
+    camera.fov = size.w < size.h ? (Math.atan(half * (size.h / Math.max(1, size.w))) * 360) / Math.PI : across;
+    camera.updateProjectionMatrix();
+  };
   const stage: Stage = {
     renderer,
     camera,
@@ -43,12 +53,13 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
       if (w === size.w && h === size.h) return false;
       size = { w, h };
       renderer.setSize(w, h, false);
-      camera.aspect = w / Math.max(1, h);
-      // The field of view is set across the shorter side; three.js wants it from top to bottom.
-      const half = Math.tan((PLANET.fovDeg * Math.PI) / 360);
-      camera.fov = w < h ? (Math.atan(half * (h / Math.max(1, w))) * 360) / Math.PI : PLANET.fovDeg;
-      camera.updateProjectionMatrix();
+      fit();
       return true;
+    },
+    setFov(deg) {
+      if (deg === across) return;
+      across = deg;
+      fit();
     },
     onScreen(point) {
       const v = new THREE.Vector3(point[0], point[1], point[2]).project(camera);

@@ -45,8 +45,11 @@ export function startApp(root: HTMLElement): void {
 
   // ---------- the page ----------
   const canvas = h('canvas', { tabindex: 0, role: 'img' });
-  const globeLabels = createLabels('place');
-  const placeLabels = createLabels('monument');
+  const relabel = () => {
+    dirty = true;
+  };
+  const globeLabels = createLabels('place', relabel);
+  const placeLabels = createLabels('monument', relabel);
   const stageEl = h('div', { class: 'stage' }, canvas, globeLabels.el, placeLabels.el);
   const fade = h('div', { class: 'fade', 'aria-hidden': 'true' });
   const title = h('h1', { class: 'top__name' });
@@ -118,8 +121,7 @@ export function startApp(root: HTMLElement): void {
   // ---------- words ----------
   /** The heading and the line under it say where one is and what is happening. */
   function describe(): void {
-    const where = mode === 'place' ? placeId : mode === 'globe' ? null : flyingTo;
-    title.textContent = where ? placeName(where) : d.app.title;
+    title.textContent = mode === 'place' && placeId ? placeName(placeId) : d.app.title;
     if (mode === 'flying' && flyingTo) line.textContent = fmt(d.status.flying, { name: placeName(flyingTo) });
     else if (mode === 'loading' && flyingTo) line.textContent = fmt(d.status.loading, { name: placeName(flyingTo) });
     else if (mode === 'place') line.textContent = nearNow ? fmt(d.place.near, { name: monumentName(nearNow) }) : '';
@@ -220,6 +222,9 @@ export function startApp(root: HTMLElement): void {
     if (mode !== 'globe') return;
     failed = null;
     flyingTo = id;
+    // Whoever has flown has understood the globe: its hint is not needed any more.
+    closedHints.add('globe');
+    note.hidden = true;
     if (!scenes.has(id)) scenes.set(id, loadPlace(id, stage));
     globeFlight = { from: globeView, to: above(middleOf(PLACES[id]), PLANET.globe.arrive), startedAt: performance.now(), durationMs: reducedMotion() ? 0 : PLANET.globe.flightMs };
     mode = 'flying';

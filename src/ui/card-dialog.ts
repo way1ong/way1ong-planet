@@ -62,11 +62,11 @@ export function createCardDialog(): { el: HTMLDialogElement; open(d: Dict, lang:
           )
         : null;
 
-      const monuments = h('div', { class: 'monuments' });
+      const monuments = h('div', { class: 'card__monuments' });
       for (const m of place.monuments) {
         const list = h('dl', { class: 'facts' });
         for (const [what, value] of facts(d, lang, m)) list.append(h('div', { class: 'fact' }, h('dt', {}, what), h('dd', { class: 'fact__value' }, value)));
-        monuments.append(h('section', { class: 'monument', 'aria-labelledby': `card-${m.id}` }, h('h4', { id: `card-${m.id}` }, d.monuments[m.id as keyof Dict['monuments']]), list));
+        monuments.append(h('section', { class: 'card__monument', 'aria-labelledby': `card-${m.id}` }, h('h4', { id: `card-${m.id}` }, d.monuments[m.id as keyof Dict['monuments']]), list));
       }
 
       // Every article the card was written from, with the version read and the works it cites for our numbers.

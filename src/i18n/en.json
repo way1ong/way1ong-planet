@@ -58,7 +58,7 @@
     "version": "version of {date}",
     "cites": "the article cites: {works}",
     "wikidata": "Wikidata: the places of the pyramids",
-    "textLicence": "The text of this card is our own, written from the Wikipedia articles above; it may be reused under CC BY-SA 4.0.",
+    "textLicence": "The text of this card is our own, written from the Wikipedia articles above; it may be reused under the licence",
     "photoCredit": "Photo: NASA, the Expedition 32 crew of the International Space Station ({id}).",
     "photoPage": "The photo’s page",
     "photoRules": "NASA’s rules for images"

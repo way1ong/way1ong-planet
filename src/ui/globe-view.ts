@@ -2,6 +2,7 @@
 // mark on every place one can fly to. Lit from where the camera stands, so the side one looks at is always in light:
 // the globe shows where places are, not the day and the night.
 import * as THREE from 'three';
+import { PLANET } from '../config.ts';
 import { toGlobe } from '../core/geo.ts';
 import type { GlobeView } from '../core/globe.ts';
 import { globeEye } from '../core/globe.ts';
@@ -41,6 +42,9 @@ export function createGlobe(stage: Stage): GlobeScene {
   const headlight = new THREE.DirectionalLight(0xffffff, 1.7);
   scene.add(headlight, headlight.target, new THREE.AmbientLight(0xffffff, 1.1));
 
+  // The marks keep about the same size on the screen however near the camera comes: they shrink with its height.
+  const marks = new THREE.Group();
+  scene.add(marks);
   const markMaterial = new THREE.MeshBasicMaterial({ color: stage.tint('--marker') });
   const edgeMaterial = new THREE.MeshBasicMaterial({ color: stage.tint('--marker-edge') });
   for (const id of PLACE_IDS) {
@@ -53,11 +57,12 @@ export function createGlobe(stage: Stage): GlobeScene {
     for (const [disc, lift] of [[edge, 1.0015], [dot, 1.002]] as const) {
       disc.position.set(at[0] * lift, at[1] * lift, at[2] * lift);
       disc.lookAt(at[0] * 2, at[1] * 2, at[2] * 2);
-      scene.add(disc);
+      marks.add(disc);
     }
   }
 
   function look(view: GlobeView): void {
+    stage.setFov(PLANET.fovDeg);
     const eye = globeEye(view);
     stage.camera.position.set(eye[0], eye[1], eye[2]);
     stage.camera.up.set(0, 1, 0);
@@ -66,6 +71,8 @@ export function createGlobe(stage: Stage): GlobeScene {
     stage.camera.far = view.distance + 2;
     stage.camera.updateProjectionMatrix();
     headlight.position.set(eye[0], eye[1], eye[2]);
+    const size = Math.min(1, (view.distance - 1) / (PLANET.globe.start.distance - 1));
+    for (const disc of marks.children) disc.scale.setScalar(size);
   }
 
   return globe;

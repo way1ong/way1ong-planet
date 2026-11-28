@@ -35,7 +35,8 @@ button {
   position: fixed;
   inset: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  /* The middle row gives way, never the bars: with very large text the note scrolls inside it. */
+  grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
 }
 
@@ -207,8 +208,11 @@ button {
   align-items: flex-start;
   gap: 0.5rem;
   max-width: min(34rem, calc(100% - 2rem));
+  max-height: calc(100% - 0.5rem);
   margin: 0.5rem max(1rem, env(safe-area-inset-right, 0px)) 0 max(1rem, env(safe-area-inset-left, 0px));
   padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   border-radius: 0.75rem;
   background: var(--panel);
 }
@@ -299,6 +303,7 @@ button {
 /* Free flight: two wide buttons for the thumb; a hold must not select text or scroll the page. */
 .fly {
   flex-wrap: nowrap;
+  width: min(100%, 30rem);
 }
 
 .fly .chip--fly {
@@ -308,6 +313,22 @@ button {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+}
+
+/* In a place: the way back to the globe and the monuments, one row that scrolls sideways by itself, never the page. */
+.monuments {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 0.125rem;
+  scrollbar-width: thin;
+}
+
+.monuments .chips {
+  flex-wrap: nowrap;
+}
+
+.monuments .chip {
+  white-space: nowrap;
 }
 
 /* Names over the picture: a place on the globe, a pyramid in a place. */
@@ -342,14 +363,14 @@ button {
   pointer-events: auto;
 }
 
-/* A place: its name beside its mark, which the globe draws. */
+/* A place: its name beside its mark, which the globe draws; where it stands across is set by the app. */
 .label--place {
-  margin: -1.375rem 0 0 0.5rem;
+  translate: 0 -50%;
 }
 
 /* A pyramid: its name over its top. */
 .label--monument {
-  translate: -50% -100%;
+  translate: 0 -100%;
 }
 
 /* Without 3D: a word of why, and the places' cards below it. */
@@ -481,12 +502,12 @@ button {
   line-height: 1.45;
 }
 
-.monuments {
+.card__monuments {
   display: grid;
   gap: 1rem;
 }
 
-.monument {
+.card__monument {
   display: grid;
   gap: 0.5rem;
 }
@@ -582,16 +603,23 @@ button {
  * A phone lying on its side: the bars stand in a column at the side, so the picture keeps the whole height.
  */
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
-  .bottom {
-    grid-row: 2 / 4;
-    justify-self: end;
-    align-content: end;
-    width: min(20rem, 45vw);
-    max-height: none;
-    padding-top: 0.5rem;
+  .app {
+    grid-template-columns: minmax(0, 1fr) min(20rem, 45vw);
+  }
+  .top {
+    grid-column: 1 / -1;
   }
   .note,
-  .update {
-    max-width: min(26rem, calc(100% - 22rem));
+  .update,
+  .no3d {
+    grid-column: 1;
+  }
+  .bottom {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-content: end;
+    max-height: none;
+    padding-top: 0.5rem;
+    padding-left: 0;
   }
 }

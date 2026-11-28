@@ -57,6 +57,8 @@ export const PLANET = {
    * across the whole shorter side of the screen turns the view by `turnDegPerScreen` degrees.
    */
   scene: {
+    /** In a place the view is wider than over the globe: one stands among the monuments (C). */
+    fovDeg: 60,
     eyeM: 1.7,
     clearM: 3,
     farM: 3500,
@@ -80,7 +82,7 @@ export const PLANET = {
    * and over the ground, and where it looks — the bearing from north, clockwise, and the tilt over the horizon.
    */
   places: {
-    giza: { at: { east: 900, north: -900, up: 60 }, bearingDeg: 315, tiltDeg: 1 },
+    giza: { at: { east: 700, north: -760, up: 35 }, bearingDeg: 318, tiltDeg: 3 },
   },
 
   /**

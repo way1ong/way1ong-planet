@@ -71,6 +71,15 @@ describe('the views of Giza', () => {
     expect(v.at[1]).toBeGreaterThanOrEqual(S.eyeM);
     expect(fromMiddle(v.at)).toBeLessThanOrEqual(S.farM);
   });
+  it('shows every pyramid at the first look, even on an upright phone (the view is narrowest from side to side)', () => {
+    const v = firstView(PLANET.places.giza);
+    const half = ((S.fovDeg / 2) * Math.PI) / 180;
+    for (const s of solids) {
+      const bearing = Math.atan2(s.x - v.at[0], -(s.z - v.at[2]));
+      const off = ((((bearing - v.yaw) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI;
+      expect(Math.abs(off), s.id).toBeLessThan(half * 0.95);
+    }
+  });
   it('flies to each pyramid to a point outside all of them, looking at it', () => {
     for (const s of solids) {
       const v = visitView(s);

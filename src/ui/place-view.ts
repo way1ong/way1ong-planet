@@ -28,6 +28,7 @@ export async function loadPlace(id: PlaceId, stage: Stage): Promise<PlaceScene> 
 
 export function lookFrom(stage: Stage, view: FreeView): void {
   const camera = stage.camera;
+  stage.setFov(PLANET.scene.fovDeg);
   const d = lookDirection(view);
   camera.position.set(view.at[0], view.at[1], view.at[2]);
   camera.up.set(0, 1, 0);
