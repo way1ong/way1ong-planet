@@ -63,10 +63,16 @@ export function createLabels(kind: 'place' | 'monument', resized: () => void): L
     },
     settle() {
       const kept: typeof placed = [];
+      const onAnother = (l: (typeof placed)[number]) => kept.some((k) => l.left < k.left + k.w && k.left < l.left + l.w && l.top < k.top + k.h && k.top < l.top + l.h);
       for (const label of placed.sort((a, b) => a.far - b.far)) {
-        const onAnother = kept.some((k) => label.left < k.left + k.w && k.left < label.left + label.w && label.top < k.top + k.h && k.top < label.top + label.h);
-        if (onAnother) label.button.hidden = true;
-        else kept.push(label);
+        if (onAnother(label)) {
+          // One row higher, if there is room there; else the farther thing's name gives way.
+          const raised = { ...label, top: label.top - label.h };
+          if (raised.top >= 0 && !onAnother(raised)) {
+            label.button.style.transform = `translate(${Math.round(label.left)}px, ${Math.round(label.top + (kind === 'monument' ? label.h : label.h / 2) - label.h)}px)`;
+            kept.push(raised);
+          } else label.button.hidden = true;
+        } else kept.push(label);
       }
       placed = [];
     },

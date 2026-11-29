@@ -1,5 +1,5 @@
 // The app's icon: a globe with a pyramid standing on its land. Our own picture; the colours are the app's tokens.
-export const TOKENS = { ground: '--bg', globe: '--icon-globe', land: '--icon-land', stone: '--accent', shade: '--stone', air: '--air' };
+export const TOKENS = { ground: '--bg', globe: '--icon-globe', land: '--icon-land', stone: '--accent', shade: '--stone-shade', air: '--air' };
 
 /** The picture on a square of `size`; `full` — the ground fills the square (maskable, Apple), else rounded. */
 export function picture(size, { full, share }, C) {

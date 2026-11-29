@@ -40,6 +40,8 @@ export interface Monument {
   slope: Sourced<readonly [number, number, number]> | null;
   /** About when it was built: a year before Christ. */
   built: Sourced<{ yearBC: number; circa: boolean }> | null;
+  /** The smooth casing still at its top, as the source says (how far down it reaches, the source does not say). */
+  casingAtTop: { says: string; from: SourceId } | null;
 }
 
 export interface Place {
@@ -74,6 +76,7 @@ function place(id: PlaceId): Place {
       heightNow: sourced(m.heightNow as RawNumber<'m', number>, 'm'),
       slope: sourced(m.slope as RawNumber<'dms', [number, number, number]>, 'dms'),
       built: built ? { value: { yearBC: built.yearBC, circa: built.circa }, from: built.from as SourceId, cites: built.cites } : null,
+      casingAtTop: m.casingAtTop ? { says: m.casingAtTop.says, from: m.casingAtTop.from as SourceId } : null,
     };
   });
   return { id, wikidata: raw.wikidata, about: raw.about as SourceId, middle: raw.middle, monuments };

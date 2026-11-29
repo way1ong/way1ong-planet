@@ -57,6 +57,15 @@ button {
   cursor: grabbing;
 }
 
+/* The picture darkens a little towards its edges (a decoration of the app's style). */
+.stage::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, var(--vignette));
+  pointer-events: none;
+  content: '';
+}
+
 /* Between the globe and a place the picture fades to the colour of the desert's horizon and back. */
 .fade {
   position: absolute;

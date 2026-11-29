@@ -36,7 +36,7 @@
         "iss": "The pyramids of Giza seen from the International Space Station, 25 July 2012.",
         "sphinx-head": "The head of the Great Sphinx, close up."
       },
-      "model": "The pyramids are shown whole and smooth, as tall as when they were built: their bases as the sources give them, their sides along the cardinal directions, their places as Wikidata gives them. Khafre’s height is worked out from its base and the slope of its faces. The ground around them is a flat desert; the sky, the sun, the haze and the colours are a decoration. Temples, the smaller pyramids and the Sphinx are not shown yet."
+      "model": "The pyramids are shown as they stand now: masonry in steps (the steps are drawn as a pattern, not by the number of courses of stone). The pyramid of Khufu has its height now, lower than when it was built. Khafre's keeps some casing at the top; the article does not say how far down it reaches, so its edge is drawn by guess. Menkaure's is as tall as when it was built: the article gives no height now. The bases follow the sources, the sides the cardinal directions, the places Wikidata. The desert with its dunes, the sky, the sun, the haze and the colours are a decoration. Temples, the smaller pyramids and the Sphinx are not shown yet."
     }
   },
   "monuments": {
@@ -88,7 +88,7 @@
     "places": "Numbers and texts about the places: Wikipedia articles (the texts of the cards are ours, under CC BY-SA 4.0) and Wikidata (CC0); each card names its articles.",
     "earth": "The size of the Earth, for the metres around a place: NASA Planetary Fact Sheet.",
     "photos": "Photos: each card names its photo and its author.",
-    "decor": "Not drawn from data: the glow of air round the globe; in a place, the sky, the sun, the sand, the haze and the colours.",
+    "decor": "Not drawn from data: the glow of air round the globe and the stars; in a place, the sky, the sun, the desert with its dunes and ripples, the haze, the steps of the masonry and the colours.",
     "independent": "The program is made independently of NASA and of the Wikimedia Foundation; using their materials does not mean that they endorse it.",
     "madeBy": "Made by way1ong",
     "links": {

@@ -36,7 +36,7 @@
         "iss": "A gízai piramisok a Nemzetközi Űrállomásról, 2012. július 25.",
         "sphinx-head": "A Nagy Szfinx feje közelről."
       },
-      "model": "A piramisok épen és simán, az építéskori magasságukkal látszanak: alapjuk a források szerint, oldaluk az égtájak szerint, helyük a Wikidata szerint. Hafré piramisának magasságát az alapjából és oldalai dőléséből számítottuk ki. A környező talaj sík sivatag; az ég, a nap, a pára és a színek díszítés. Templomok, kisebb piramisok és a Szfinx még nincsenek."
+      "model": "A piramisok úgy látszanak, ahogy ma állnak: lépcsőzetes falazattal (a lépcsők rajzolt minta, nem a kősorok száma szerint). Hufu piramisa a mai magasságával látszik, alacsonyabban, mint ahogy felépítették. Hafré piramisának csúcsán megmaradt a burkolat; hogy meddig ér le, a cikk nem mondja, ezért a határát becslés szerint rajzoltuk. Menkauré piramisa az építéskori magasságával látszik: mai magasságát a cikk nem adja meg. Az alapok a források szerint, az oldalak az égtájak szerint, a helyek a Wikidata szerint. A dűnés sivatag, az ég, a nap, a pára és a színek díszítés. Templomok, kisebb piramisok és a Szfinx még nincsenek."
     }
   },
   "monuments": {
@@ -88,7 +88,7 @@
     "places": "A helyekről szóló számok és szövegek: Wikipédia-cikkek (a kártyák szövege saját, CC BY-SA 4.0 licenc alatt) és a Wikidata (CC0); minden kártya megnevezi a cikkeit.",
     "earth": "A Föld mérete, a hely körüli méterekhez: NASA Planetary Fact Sheet.",
     "photos": "Fotók: minden kártya megnevezi a fotóját és a szerzőjét.",
-    "decor": "Nem adatok alapján rajzolt: a földgömb körüli légköri fény; egy helyen az ég, a nap, a homok, a pára és a színek.",
+    "decor": "Nem adatok alapján rajzolt: a földgömb körüli légköri fény és a csillagok; egy helyen az ég, a nap, a dűnés, fodros homokú sivatag, a pára, a falazat lépcsői és a színek.",
     "independent": "A program a NASA-tól és a Wikimedia Alapítványtól függetlenül készült; anyagaik használata nem jelenti, hogy támogatják.",
     "madeBy": "Készítette: way1ong",
     "links": {

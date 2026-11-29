@@ -6,7 +6,7 @@ import { length, sub } from './vec.ts';
 
 const S = PLANET.scene;
 const solids = solidsOf(PLACES.giza);
-const pyramid: Solid = { id: 'test', x: 0, z: 0, halfX: 100, halfZ: 100, height: 120 };
+const pyramid: Solid = { id: 'test', x: 0, z: 0, halfX: 100, halfZ: 100, height: 120, top: 120, casingAtTop: false };
 
 describe('the solid of a pyramid', () => {
   it('holds its middle and its apex, not what lies beside it or over it', () => {
@@ -16,6 +16,12 @@ describe('the solid of a pyramid', () => {
     expect(inside([101, 1, 0], pyramid)).toBe(false);
     expect(inside([60, 60, 0], pyramid)).toBe(false);
     expect(inside([40, 60, 0], pyramid)).toBe(true);
+  });
+  it('ends at its top now when its top is gone', () => {
+    const cut: Solid = { ...pyramid, top: 100 };
+    expect(inside([0, 99, 0], cut)).toBe(true);
+    expect(inside([0, 101, 0], cut)).toBe(false);
+    expect(gapTo([0, 130, 0], cut)).toBe(30);
   });
   it('grows by the margin', () => {
     expect(inside([101, 1, 0], pyramid, 3)).toBe(true);
@@ -49,6 +55,11 @@ describe('free flight in a place', () => {
     }
     expect(v.at[0]).toBeGreaterThan(pyramid.halfX);
     expect(v.at[0]).toBeLessThan(pyramid.halfX + 3 * S.clearM);
+  });
+  it('keeps over the dunes as over flat ground', () => {
+    const dune = (x: number) => (x > 600 ? 12 : 0);
+    const down = moveBy({ at: [700, 20, 0], yaw: 0, pitch: -Math.PI / 2 + 0.1 }, 100, [], dune);
+    expect(down.at[1]).toBe(12 + S.eyeM);
   });
   it('keeps over the ground, under the ceiling and within the place', () => {
     const down = moveBy({ at: [500, 10, 500], yaw: 0, pitch: -Math.PI / 2 + 0.1 }, 100, []);
@@ -84,7 +95,7 @@ describe('the views of Giza', () => {
     for (const s of solids) {
       const v = visitView(s);
       for (const other of solids) expect(inside(v.at, other, S.clearM), `${s.id} by ${other.id}`).toBe(false);
-      const toIt = sub([s.x, s.height * S.visit.lookShare, s.z], v.at);
+      const toIt = sub([s.x, s.top * S.visit.lookShare, s.z], v.at);
       const dir = lookDirection(v);
       const cos = (dir[0] * toIt[0] + dir[1] * toIt[1] + dir[2] * toIt[2]) / length(toIt);
       expect(cos).toBeCloseTo(1, 9);

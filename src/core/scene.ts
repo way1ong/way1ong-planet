@@ -10,7 +10,10 @@ import { add, length, lerp, scale, sub, type Vec3 } from './vec.ts';
 const RAD = Math.PI / 180;
 const S = PLANET.scene;
 
-/** A pyramid in the scene: the middle of its base (x east, z south), half its sides along x and z, its height. */
+/**
+ * A pyramid in the scene: the middle of its base (x east, z south), half its sides along x and z, its height when it was
+ * built (where its faces would meet) and its top now (lower when its top is gone).
+ */
 export interface Solid {
   id: string;
   x: number;
@@ -18,14 +21,22 @@ export interface Solid {
   halfX: number;
   halfZ: number;
   height: number;
+  top: number;
+  /** The smooth casing is still at its top (the source says so). */
+  casingAtTop: boolean;
 }
+
+/** The height of the ground at a point (x east, z south), metres; flat ground — zero everywhere. */
+export type Ground = (x: number, z: number) => number;
+const flat: Ground = () => 0;
 
 /** The monuments of a place as solids in the place's metres; their sides lie along the cardinal directions. */
 export function solidsOf(place: Place): Solid[] {
   const origin = middleOf(place);
   return place.monuments.map((m: Monument) => {
     const { east, north } = localMetres(m.at, origin);
-    return { id: m.id, x: east, z: -north, halfX: m.base.value[0] / 2, halfZ: m.base.value[1] / 2, height: builtHeight(m).m };
+    const height = builtHeight(m).m;
+    return { id: m.id, x: east, z: -north, halfX: m.base.value[0] / 2, halfZ: m.base.value[1] / 2, height, top: m.heightNow?.value ?? height, casingAtTop: m.casingAtTop !== null };
   });
 }
 
@@ -34,7 +45,7 @@ export function solidsOf(place: Place): Solid[] {
  * edge of the base and the apex; the point is inside when it lies behind all four (each moved out by the margin).
  */
 export function inside(p: Vec3, s: Solid, margin = 0): boolean {
-  if (p[1] < -margin) return false;
+  if (p[1] < -margin || p[1] > s.top + margin) return false;
   const dx = Math.abs(p[0] - s.x);
   const dz = Math.abs(p[2] - s.z);
   const faceX = ((dx - s.halfX) * s.height + p[1] * s.halfX) / Math.hypot(s.height, s.halfX);
@@ -46,7 +57,7 @@ export function inside(p: Vec3, s: Solid, margin = 0): boolean {
 export function gapTo(p: Vec3, s: Solid): number {
   const dx = Math.max(0, Math.abs(p[0] - s.x) - s.halfX);
   const dz = Math.max(0, Math.abs(p[2] - s.z) - s.halfZ);
-  const dy = Math.max(0, p[1] - s.height, -p[1]);
+  const dy = Math.max(0, p[1] - s.top, -p[1]);
   return Math.hypot(dx, dy, dz);
 }
 
@@ -85,11 +96,13 @@ export function turnView(v: FreeView, across: number, down: number): FreeView {
 }
 
 /** A point kept over the ground, under the ceiling and within the place. */
-function bounded(p: Vec3): Vec3 {
-  const y = Math.min(S.ceilingM, Math.max(S.eyeM, p[1]));
-  const flat = Math.hypot(p[0], p[2]);
-  const k = flat > S.farM ? S.farM / flat : 1;
-  return [p[0] * k, y, p[2] * k];
+function bounded(p: Vec3, ground: Ground): Vec3 {
+  const along = Math.hypot(p[0], p[2]);
+  const k = along > S.farM ? S.farM / along : 1;
+  const x = p[0] * k;
+  const z = p[2] * k;
+  const y = Math.min(S.ceilingM, Math.max(ground(x, z) + S.eyeM, p[1]));
+  return [x, y, z];
 }
 
 const blocked = (p: Vec3, solids: Solid[]) => solids.some((s) => inside(p, s, S.clearM));
@@ -98,18 +111,18 @@ const blocked = (p: Vec3, solids: Solid[]) => solids.some((s) => inside(p, s, S.
  * The camera moved by `metres` along its line of sight (below zero — backwards). It stops before a monument rather
  * than slide round it, and keeps over the ground and within the place.
  */
-export function moveBy(v: FreeView, metres: number, solids: Solid[]): FreeView {
-  const target = bounded(add(v.at, scale(lookDirection(v), metres)));
+export function moveBy(v: FreeView, metres: number, solids: Solid[], ground: Ground = flat): FreeView {
+  const target = bounded(add(v.at, scale(lookDirection(v), metres)), ground);
   if (!blocked(target, solids)) return { ...v, at: target };
   // The farthest share of the move that is still clear: halved until it is found.
   let clear = 0;
   let stop = 1;
   for (let i = 0; i < 24; i++) {
     const mid = (clear + stop) / 2;
-    if (blocked(bounded(lerp(v.at, target, mid)), solids)) stop = mid;
+    if (blocked(bounded(lerp(v.at, target, mid), ground), solids)) stop = mid;
     else clear = mid;
   }
-  return { ...v, at: bounded(lerp(v.at, target, clear)) };
+  return { ...v, at: bounded(lerp(v.at, target, clear), ground) };
 }
 
 /** How far a hold moves the camera in a second: a share of the gap to the nearest monument, within limits. */
@@ -132,9 +145,9 @@ export function firstView(look: { at: { east: number; north: number; up: number 
 /** Where the camera goes to see a monument whole: off to one side of it, a little above the ground, looking at it. */
 export function visitView(s: Solid): FreeView {
   const b = S.visit.bearingDeg * RAD;
-  const away = s.height * S.visit.distance + Math.max(s.halfX, s.halfZ);
-  const at: Vec3 = [s.x + Math.sin(b) * away, s.height * S.visit.heightShare, s.z - Math.cos(b) * away];
-  const look = sub([s.x, s.height * S.visit.lookShare, s.z], at);
+  const away = s.top * S.visit.distance + Math.max(s.halfX, s.halfZ);
+  const at: Vec3 = [s.x + Math.sin(b) * away, s.top * S.visit.heightShare, s.z - Math.cos(b) * away];
+  const look = sub([s.x, s.top * S.visit.lookShare, s.z], at);
   return { at, yaw: Math.atan2(look[0], -look[2]), pitch: Math.atan2(look[1], Math.hypot(look[0], look[2])) };
 }
 

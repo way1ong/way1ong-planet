@@ -20,15 +20,27 @@
   --marker-edge: #1d1406;
   --air: #6fb2ff;
 
-  /* A place (a decoration, said so in the card): the sky from the top down to the horizon, the sand near and far,
-     the stone of the monuments, the sunlight and the light of the sky. */
-  --sky-top: #4f86bd;
-  --sky-horizon: #dcd3c1;
-  --sand: #d4b483;
-  --sand-far: #e2cfac;
-  --stone: #cdb48a;
-  --sunlight: #fff3dd;
-  --skylight: #9fbbe0;
+  /* A place, in the warm light of a late afternoon (a decoration, said so in the card): the sky from its top down to
+     a pale blue and a warm haze at the horizon, and the glow round the sun; the sand in light and in shade, and the ripples on it; the
+     stone of the monuments in light and in shade, the smooth casing left on a top; the sunlight, the light of the sky
+     and the light the sand throws back; the darkening at the edges of the picture. */
+  --sky-top: #2a67bf;
+  --sky-mid: #8dbbe6;
+  --sky-horizon: #f6d9ab;
+  --sun-glow: #ffd9a0;
+  --sand: #f0bf78;
+  --sand-shade: #cf8f4e;
+  --sand-far: #f0d3a6;
+  --stone: #e2bd86;
+  --stone-shade: #b48653;
+  --casing: #f1e2c4;
+  --sunlight: #ffd9a6;
+  --skylight: #d2d9e6;
+  --bounce: #d8a468;
+  --vignette: rgb(30 15 0 / 0.16);
+
+  /* The space round the globe: its stars (a decoration). */
+  --star: #f4f1e8;
 
   /* The icon of the app. */
   --icon-globe: #2f6ea3;

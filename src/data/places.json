@@ -82,7 +82,8 @@
             "circa": true,
             "from": "great-pyramid",
             "cites": "Ramsey 2010"
-          }
+          },
+          "casingAtTop": null
         },
         "khafre": {
           "kind": "pyramid",
@@ -119,7 +120,11 @@
             "from": "khafre",
             "cites": "Verner 2001, p. 463; Lehner 2008, p. 17"
           },
-          "built": null
+          "built": null,
+          "casingAtTop": {
+            "says": "It is the only pyramid out of the three that still has cladding at the top.",
+            "from": "khafre"
+          }
         },
         "menkaure": {
           "kind": "pyramid",
@@ -156,7 +161,8 @@
             "from": "menkaure",
             "cites": null
           },
-          "built": null
+          "built": null,
+          "casingAtTop": null
         }
       }
     }

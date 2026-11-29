@@ -31,12 +31,63 @@ export function createGlobe(stage: Stage): GlobeScene {
   const earth = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 64), new THREE.MeshLambertMaterial({ map }));
   scene.add(earth);
 
-  // The air: a slightly larger ball seen from inside, faint, brighter at its rim.
+  // The air (a decoration): a slightly larger ball seen from inside that glows the more, the nearer the globe's rim.
   const air = new THREE.Mesh(
-    new THREE.SphereGeometry(1.025, 96, 48),
-    new THREE.MeshBasicMaterial({ color: stage.tint('--air'), transparent: true, opacity: 0.14, side: THREE.BackSide, depthWrite: false }),
+    new THREE.SphereGeometry(1.06, 96, 48),
+    new THREE.ShaderMaterial({
+      uniforms: { colour: { value: stage.tint('--air') } },
+      vertexShader: /* glsl */ `
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          vec4 world = modelMatrix * vec4(position, 1.0);
+          vNormal = normalize(mat3(modelMatrix) * normal);
+          vView = normalize(cameraPosition - world.xyz);
+          gl_Position = projectionMatrix * viewMatrix * world;
+        }`,
+      fragmentShader: /* glsl */ `
+        uniform vec3 colour;
+        varying vec3 vNormal;
+        varying vec3 vView;
+        void main() {
+          // The far inside of the ball is seen round the globe: its surface faces the view less and less towards
+          // the outer edge, so the glow is strongest by the globe's rim and fades out to nothing.
+          float facing = abs(dot(normalize(vNormal), normalize(vView)));
+          float glow = pow(clamp(facing * 3.0, 0.0, 1.0), 1.6);
+          gl_FragColor = vec4(colour, glow * 0.85);
+          #include <colorspace_fragment>
+        }`,
+      side: THREE.BackSide,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
   );
   scene.add(air);
+
+  // Stars round the globe (a decoration): points the same on every visit, some brighter than others.
+  const random = (() => {
+    let s = 20261128;
+    return () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 2 ** 32;
+    };
+  })();
+  const starPositions: number[] = [];
+  const starColours: number[] = [];
+  const starColour = stage.tint('--star');
+  for (let i = 0; i < PLANET.globe.stars.count; i++) {
+    const z = random() * 2 - 1;
+    const a = random() * Math.PI * 2;
+    const r = Math.sqrt(1 - z * z) * PLANET.globe.stars.distance;
+    starPositions.push(r * Math.cos(a), z * PLANET.globe.stars.distance, r * Math.sin(a));
+    const bright = 0.25 + 0.75 * random() ** 3;
+    starColours.push(starColour.r * bright, starColour.g * bright, starColour.b * bright);
+  }
+  const starGeometry = new THREE.BufferGeometry();
+  starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
+  starGeometry.setAttribute('color', new THREE.Float32BufferAttribute(starColours, 3));
+  scene.add(new THREE.Points(starGeometry, new THREE.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, depthWrite: false })));
 
   // Light from the camera, and some light from all around so the edge of the globe is not black.
   const headlight = new THREE.DirectionalLight(0xffffff, 1.7);
@@ -63,12 +114,13 @@ export function createGlobe(stage: Stage): GlobeScene {
 
   function look(view: GlobeView): void {
     stage.setFov(PLANET.fovDeg);
+    stage.renderer.toneMapping = THREE.NoToneMapping;
     const eye = globeEye(view);
     stage.camera.position.set(eye[0], eye[1], eye[2]);
     stage.camera.up.set(0, 1, 0);
     stage.camera.lookAt(0, 0, 0);
     stage.camera.near = Math.max(0.0005, (view.distance - 1) * 0.3);
-    stage.camera.far = view.distance + 2;
+    stage.camera.far = PLANET.globe.stars.distance * 1.5;
     stage.camera.updateProjectionMatrix();
     headlight.position.set(eye[0], eye[1], eye[2]);
     const size = Math.min(1, (view.distance - 1) / (PLANET.globe.start.distance - 1));

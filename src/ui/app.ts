@@ -293,7 +293,7 @@ export function startApp(root: HTMLElement): void {
   function step(way: number): void {
     if (mode !== 'place' || !placeScene) return;
     sceneFlight = null;
-    view = moveBy(view, way * stepLength(view.at, placeScene.solids), placeScene.solids);
+    view = moveBy(view, way * stepLength(view.at, placeScene.solids), placeScene.solids, placeScene.ground);
     dirty = true;
   }
 
@@ -377,7 +377,7 @@ export function startApp(root: HTMLElement): void {
         // Nearer on the wheel, the keys or two fingers is forward; farther is back — a step for each notch.
         sceneFlight = null;
         const steps = -Math.log(factor) / Math.log(PLANET.zoomStep);
-        view = moveBy(view, steps * stepLength(view.at, placeScene.solids), placeScene.solids);
+        view = moveBy(view, steps * stepLength(view.at, placeScene.solids), placeScene.solids, placeScene.ground);
       } else return;
       dirty = true;
     },
@@ -441,7 +441,7 @@ export function startApp(root: HTMLElement): void {
         dirty = true;
       }
       if (thrust !== 0) {
-        view = moveBy(view, thrust * holdSpeed(view.at, placeScene.solids) * elapsed, placeScene.solids);
+        view = moveBy(view, thrust * holdSpeed(view.at, placeScene.solids) * elapsed, placeScene.solids, placeScene.ground);
         dirty = true;
       }
     }

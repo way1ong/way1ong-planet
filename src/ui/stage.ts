@@ -30,9 +30,10 @@ export function createStage(canvas: HTMLCanvasElement): Stage | null {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  // The sun of a place casts shadows; the globe has no light that does, so it costs it nothing.
+  // The sun of a place casts shadows (their edges softened by the light's radius); the globe has no light that does,
+  // so it costs it nothing.
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   const camera = new THREE.PerspectiveCamera(PLANET.fovDeg, 1, 0.001, 100);
   const css = getComputedStyle(canvas);
   let size = { w: 0, h: 0 };

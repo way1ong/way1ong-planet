@@ -44,6 +44,8 @@ export const PLANET = {
     fadeMs: 700,
     leave: 1.6,
     markerFacing: 0.15,
+    /** Stars round the globe (a decoration): how many, and how far, in the globe's radii (C). */
+    stars: { count: 1500, distance: 40 },
   },
 
   /**
@@ -68,13 +70,26 @@ export const PLANET = {
     maxSpeedM: 400,
     stepShare: 0.12,
     visitMs: 1600,
-    visit: { distance: 2.6, bearingDeg: 145, heightShare: 0.3, lookShare: 0.32 },
+    visit: { distance: 2.4, bearingDeg: 145, heightShare: 0.16, lookShare: 0.34 },
     turnDegPerScreen: 120,
     /** How far the camera sees, metres: nearer than `nearM` and farther than `farClipM` nothing is drawn (C). */
     nearM: 0.5,
     farClipM: 30000,
-    /** The sun of the scene (a decoration): where it stands — bearing from north and height over the horizon, degrees (C). */
-    sun: { bearingDeg: 210, heightDeg: 48 },
+    /**
+     * The light of a place (a decoration): the sun of a late afternoon — its bearing from north and its height over
+     * the horizon, degrees; how soft the edges of its shadows are; how bright the picture is after its colours are
+     * fitted to the screen (C).
+     */
+    sun: { bearingDeg: 232, heightDeg: 24 },
+    shadowSoftness: 3,
+    exposure: 1.1,
+    /**
+     * The monuments as they stand now (a decoration where the sources give no number): the steps of the masonry are
+     * drawn `stepM` high — not the courses counted; the casing left at the top of a pyramid covers `casingShare` of
+     * its height now (C).
+     */
+    stepM: 2.5,
+    casingShare: 0.22,
   },
 
   /**
@@ -82,7 +97,13 @@ export const PLANET = {
    * and over the ground, and where it looks — the bearing from north, clockwise, and the tilt over the horizon.
    */
   places: {
-    giza: { at: { east: 700, north: -760, up: 35 }, bearingDeg: 318, tiltDeg: 3 },
+    giza: {
+      at: { east: 700, north: -760, up: 35 },
+      bearingDeg: 318,
+      tiltDeg: 3,
+      /** The ground (a decoration, src/core/terrain.ts): flat round the pyramids, soft dunes farther out, metres. */
+      dunes: { flatRadiusM: 1400, rampM: 700, amplitudeM: 11, wavelengthM: 280, edgeM: 4000 },
+    },
   },
 
   /**
