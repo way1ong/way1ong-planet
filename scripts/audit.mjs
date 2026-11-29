@@ -36,8 +36,8 @@ const LANGS = [
 ];
 /** The least side of anything made to be pressed, CSS px (CLAUDE.md, rule 10). */
 const TARGET = 44;
-/** How long a flight to a place may take before the place must be open, ms: the flight, the fade and some slack. */
-const ARRIVE_MS = 9000;
+/** How long a flight to a place may take before the place must be open, ms: the flight, the fade and slack for the slow software 3D of the cloud session (9 s once was not enough). */
+const ARRIVE_MS = 15000;
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const server = createServer((request, response) => {
