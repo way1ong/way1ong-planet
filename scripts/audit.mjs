@@ -259,8 +259,11 @@ for (const [width, height] of [[360, 640], [1366, 768]]) {
     await page.locator('.places .chip').first().waitFor({ state: 'visible', timeout: 15000 });
     await enterPlace(page);
     await page.locator('.top .icon-btn').first().click();
-    const loaded = await page.locator('dialog[open] img').evaluate((img) => new Promise((done) => (img.complete ? done(img.naturalWidth > 0) : img.addEventListener('load', () => done(true), { once: true }) || img.addEventListener('error', () => done(false), { once: true }))));
-    if (!loaded) note(where, 'the photo of the card does not open without internet');
+    // Every photo of the card, though they load only when scrolled to: each is asked for at once.
+    const loaded = await page.locator('dialog[open] img').evaluateAll((imgs) =>
+      Promise.all(imgs.map((img) => { img.loading = 'eager'; return img.complete && img.naturalWidth > 0 ? true : new Promise((done) => { img.addEventListener('load', () => done(true), { once: true }); img.addEventListener('error', () => done(false), { once: true }); }); })),
+    );
+    if (!loaded.length || loaded.includes(false)) note(where, `${loaded.filter((ok) => !ok).length} of ${loaded.length} photos of the card do not open without internet`);
   } catch (error) {
     note(where, `the check stopped: ${String(error.message).split('\n')[0]}`);
   }

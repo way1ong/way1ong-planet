@@ -31,7 +31,11 @@
       "name": "Pyramids of Giza",
       "country": "Egypt",
       "about": "The pyramids of Khufu, Khafre and Menkaure and the Great Sphinx were built under the Fourth Dynasty of Egypt’s Old Kingdom. The Great Pyramid, the tomb of the pharaoh Khufu, was built around 2600 BC in about 26 years; for more than 3,700 years it was the tallest structure made by people. It is the oldest of the Seven Wonders of the Ancient World and the only one still largely intact. Most of its smooth white limestone casing was later taken away, so what is seen today is the stone beneath it. Khafre’s pyramid is the only one of the three that still has its casing at the top; Menkaure’s is the smallest.",
-      "photo": "The pyramids of Giza seen from the International Space Station, 25 July 2012.",
+      "photos": {
+        "sphinx-side": "The Great Sphinx from the side.",
+        "iss": "The pyramids of Giza seen from the International Space Station, 25 July 2012.",
+        "sphinx-head": "The head of the Great Sphinx, close up."
+      },
       "model": "The pyramids are shown whole and smooth, as tall as when they were built: their bases as the sources give them, their sides along the cardinal directions, their places as Wikidata gives them. Khafre’s height is worked out from its base and the slope of its faces. The ground around them is a flat desert; the sky, the sun, the haze and the colours are a decoration. Temples, the smaller pyramids and the Sphinx are not shown yet."
     }
   },
@@ -61,7 +65,9 @@
     "textLicence": "The text of this card is our own, written from the Wikipedia articles above; it may be reused under the licence",
     "photoCredit": "Photo: NASA, the Expedition 32 crew of the International Space Station ({id}).",
     "photoPage": "The photo’s page",
-    "photoRules": "NASA’s rules for images"
+    "photoRules": "NASA’s rules for images",
+    "photoOwn": "Photo: way1ong.eu.",
+    "peopleRemoved": "The people in the background were removed from the photo."
   },
   "menu": {
     "open": "Menu",

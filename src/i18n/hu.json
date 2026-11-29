@@ -31,7 +31,11 @@
       "name": "Gízai piramisok",
       "country": "Egyiptom",
       "about": "Hufu, Hafré és Menkauré piramisát és a Nagy Szfinxet az egyiptomi Óbirodalom IV. dinasztiája idején építették. A nagy piramis, Hufu fáraó sírja, i. e. 2600 körül, mintegy 26 év alatt épült; több mint 3700 évig ez volt az ember alkotta legmagasabb építmény. Az ókori világ hét csodája közül ez a legrégebbi, és az egyetlen, amely nagyrészt épen maradt. Sima, fehér mészkőburkolatának nagy részét később elhordták, ezért ma az alatta lévő kő látszik. A három közül csak Hafré piramisának csúcsán maradt meg a burkolat; Menkauré piramisa a legkisebb.",
-      "photo": "A gízai piramisok a Nemzetközi Űrállomásról, 2012. július 25.",
+      "photos": {
+        "sphinx-side": "A Nagy Szfinx oldalról.",
+        "iss": "A gízai piramisok a Nemzetközi Űrállomásról, 2012. július 25.",
+        "sphinx-head": "A Nagy Szfinx feje közelről."
+      },
       "model": "A piramisok épen és simán, az építéskori magasságukkal látszanak: alapjuk a források szerint, oldaluk az égtájak szerint, helyük a Wikidata szerint. Hafré piramisának magasságát az alapjából és oldalai dőléséből számítottuk ki. A környező talaj sík sivatag; az ég, a nap, a pára és a színek díszítés. Templomok, kisebb piramisok és a Szfinx még nincsenek."
     }
   },
@@ -61,7 +65,9 @@
     "textLicence": "A kártya szövege saját, a fenti Wikipédia-cikkek alapján írtuk; felhasználható a következő licenc alatt:",
     "photoCredit": "Fotó: NASA, a Nemzetközi Űrállomás 32. expedíciójának legénysége ({id}).",
     "photoPage": "A fotó oldala",
-    "photoRules": "A NASA képhasználati szabályai"
+    "photoRules": "A NASA képhasználati szabályai",
+    "photoOwn": "Fotó: way1ong.eu.",
+    "peopleRemoved": "A háttérben álló embereket eltávolítottuk a fotóról."
   },
   "menu": {
     "open": "Menü",

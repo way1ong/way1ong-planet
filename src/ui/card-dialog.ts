@@ -4,7 +4,7 @@ import { builtHeight, PLACES, SOURCES, type Monument, type PlaceId, type SourceI
 import { dialogCross } from './dialog-cross.ts';
 import { h } from './dom.ts';
 import { fmt, num, type Dict } from './i18n.ts';
-import { photoOf } from './photos.ts';
+import { photosOf } from './photos.ts';
 
 const BY_SA_URL = 'https://creativecommons.org/licenses/by-sa/4.0/';
 const WIKIDATA_ITEM = 'https://www.wikidata.org/wiki/';
@@ -52,15 +52,20 @@ export function createCardDialog(): { el: HTMLDialogElement; open(d: Dict, lang:
     open(d, lang, id) {
       const place = PLACES[id];
       const texts = d.places[id];
-      const photo = photoOf(id);
-      const figure = photo
-        ? h(
-            'figure',
-            { class: 'photo' },
-            h('img', { src: photo.url, alt: texts.photo, width: 1200, height: 800, loading: 'lazy', decoding: 'async' }),
-            h('figcaption', {}, texts.photo, ' ', fmt(d.card.photoCredit, { id: photo.id }), ' ', link(photo.page, d.card.photoPage), ' · ', link(photo.rules, d.card.photoRules)),
-          )
-        : null;
+      // The photos, each with its caption and its author: ours (way1ong.eu) or NASA's, with NASA's page and rules.
+      const figures = photosOf(id).map((photo) => {
+        const caption = texts.photos[photo.id as keyof typeof texts.photos];
+        const credit =
+          photo.by === 'nasa'
+            ? [fmt(d.card.photoCredit, { id: photo.nasaId }), ' ', link(photo.page, d.card.photoPage), ' · ', link(photo.rules, d.card.photoRules)]
+            : [d.card.photoOwn];
+        return h(
+          'figure',
+          { class: 'photo' },
+          h('img', { src: photo.url, alt: caption, width: photo.width, height: photo.height, loading: 'lazy', decoding: 'async' }),
+          h('figcaption', {}, caption, ' ', ...credit, photo.peopleRemoved ? ` ${d.card.peopleRemoved}` : ''),
+        );
+      });
 
       const monuments = h('div', { class: 'card__monuments' });
       for (const m of place.monuments) {
@@ -94,8 +99,9 @@ export function createCardDialog(): { el: HTMLDialogElement; open(d: Dict, lang:
           { class: 'dialog__body' },
           h('h2', { id: 'card-title' }, texts.name),
           h('p', { class: 'card__country' }, texts.country),
-          figure,
+          figures[0] ?? null,
           h('p', { class: 'card__about' }, texts.about),
+          ...figures.slice(1),
           h('h3', {}, d.card.monuments),
           monuments,
           h('h3', {}, d.card.model),
