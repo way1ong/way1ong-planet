@@ -1,0 +1,176 @@
+{
+  "about": "Places of the globe and their monuments. Every number is from the source named beside it (`from` — a key of `sources`; `cites` — the work the source itself cites for that number, or null when it cites none). Read on 2026-11-28; docs/research/GIZA.md, docs/SOURCES.md.",
+  "sources": {
+    "wikidata": {
+      "title": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "licence": "CC0",
+      "read": "2026-11-28"
+    },
+    "giza-complex": {
+      "title": "Giza pyramid complex",
+      "url": "https://en.wikipedia.org/w/index.php?title=Giza_pyramid_complex&oldid=1386460840",
+      "read": "2026-11-28",
+      "revised": "2026-11-18"
+    },
+    "great-pyramid": {
+      "title": "Great Pyramid of Giza",
+      "url": "https://en.wikipedia.org/w/index.php?title=Great_Pyramid_of_Giza&oldid=1384664775",
+      "read": "2026-11-28",
+      "revised": "2026-11-09"
+    },
+    "khafre": {
+      "title": "Pyramid of Khafre",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pyramid_of_Khafre&oldid=1378501426",
+      "read": "2026-11-28",
+      "revised": "2026-10-04"
+    },
+    "menkaure": {
+      "title": "Pyramid of Menkaure",
+      "url": "https://en.wikipedia.org/w/index.php?title=Pyramid_of_Menkaure&oldid=1386465061",
+      "read": "2026-11-28",
+      "revised": "2026-11-18"
+    }
+  },
+  "places": {
+    "giza": {
+      "wikidata": "Q12508",
+      "about": "giza-complex",
+      "middle": "khafre",
+      "monuments": {
+        "khufu": {
+          "kind": "pyramid",
+          "wikidata": {
+            "id": "Q37200",
+            "revision": 2563087850
+          },
+          "article": "great-pyramid",
+          "at": {
+            "lat": 29.97915,
+            "lon": 31.13422,
+            "from": "wikidata"
+          },
+          "base": {
+            "m": [
+              230.33,
+              230.33
+            ],
+            "from": "great-pyramid",
+            "cites": null
+          },
+          "height": {
+            "m": 146.6,
+            "from": "great-pyramid",
+            "cites": null
+          },
+          "heightNow": {
+            "m": 138.5,
+            "from": "great-pyramid",
+            "cites": null
+          },
+          "slope": {
+            "dms": [
+              51,
+              50,
+              40
+            ],
+            "from": "great-pyramid",
+            "cites": "Lehner 1997, p. 108"
+          },
+          "built": {
+            "yearBC": 2600,
+            "circa": true,
+            "from": "great-pyramid",
+            "cites": "Ramsey 2010"
+          },
+          "casingAtTop": null
+        },
+        "khafre": {
+          "kind": "pyramid",
+          "wikidata": {
+            "id": "Q208358",
+            "revision": 2521620067
+          },
+          "article": "khafre",
+          "at": {
+            "lat": 29.976,
+            "lon": 31.130972,
+            "from": "wikidata"
+          },
+          "base": {
+            "m": [
+              215.25,
+              215.25
+            ],
+            "from": "khafre",
+            "cites": "Verner 2001, p. 463"
+          },
+          "height": null,
+          "heightNow": {
+            "m": 136.4,
+            "from": "khafre",
+            "cites": null
+          },
+          "slope": {
+            "dms": [
+              53,
+              10,
+              0
+            ],
+            "from": "khafre",
+            "cites": "Verner 2001, p. 463; Lehner 2008, p. 17"
+          },
+          "built": null,
+          "casingAtTop": {
+            "says": "It is the only pyramid out of the three that still has cladding at the top.",
+            "from": "khafre"
+          }
+        },
+        "menkaure": {
+          "kind": "pyramid",
+          "wikidata": {
+            "id": "Q238623",
+            "revision": 2517582680
+          },
+          "article": "menkaure",
+          "at": {
+            "lat": 29.9725,
+            "lon": 31.128333,
+            "from": "wikidata"
+          },
+          "base": {
+            "m": [
+              102.2,
+              104.6
+            ],
+            "from": "menkaure",
+            "cites": null
+          },
+          "height": {
+            "m": 65,
+            "from": "menkaure",
+            "cites": null
+          },
+          "heightNow": null,
+          "slope": {
+            "dms": [
+              51,
+              20,
+              25
+            ],
+            "from": "menkaure",
+            "cites": null
+          },
+          "built": null,
+          "casingAtTop": null
+        }
+      }
+    }
+  },
+  "orientation": {
+    "says": "Modern survey work using Total Station measurements shows that Khafre's pyramid is aligned very close to the cardinal directions, with minimal deviations from true north.",
+    "from": "khafre",
+    "cites": "Nell 2013, The Orientations of the Giza pyramids and associated structures (arXiv 1302.5622)",
+    "model": "The model sets the sides of all three pyramids along the cardinal directions; which side of Menkaure's base runs east–west is not said in the source: the model takes the first number for it."
+  }
+}

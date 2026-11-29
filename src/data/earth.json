@@ -1,0 +1,5 @@
+{
+  "about": "The size of the Earth, for turning latitude and longitude into metres around a place. Read for way1ong Sky on 2026-11-24 (way1ong/way1ong-sky, src/data/bodies.json).",
+  "diameterKm": 12756,
+  "source": { "title": "NASA Planetary Fact Sheet — Metric", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/", "updated": "13 November 2026", "read": "2026-11-24" }
+}
