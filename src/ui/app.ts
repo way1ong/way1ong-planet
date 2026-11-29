@@ -399,7 +399,11 @@ export function startApp(root: HTMLElement): void {
     if (mode === 'place' && placeScene) {
       lookFrom(stage, view);
       stage.renderer.render(placeScene.scene, stage.camera);
-      for (const l of placeScene.labels) placeLabels.move(l.id, stage.onScreen(l.at));
+      for (const l of placeScene.labels) {
+        const far = Math.hypot(l.at[0] - view.at[0], l.at[1] - view.at[1], l.at[2] - view.at[2]);
+        placeLabels.move(l.id, stage.onScreen(l.at), far);
+      }
+      placeLabels.settle();
       const near = nearestSolid(view.at, placeScene.solids)?.solid.id ?? null;
       if (near !== nearNow) {
         nearNow = near;
@@ -413,6 +417,7 @@ export function startApp(root: HTMLElement): void {
       const seen = mode === 'globe' && facing(globeView, middleOf(PLACES[id])) >= PLANET.globe.markerFacing;
       globeLabels.move(id, seen ? stage.onScreen(globe.marks[id]) : null);
     }
+    globeLabels.settle();
   }
 
   let last = performance.now();
