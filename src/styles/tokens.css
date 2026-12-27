@@ -1,0 +1,48 @@
+/* Every colour of the screen lives here. The globe hangs in dark space; the places have their own daylight. */
+:root {
+  color-scheme: dark;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --bg: #04070c;
+  --panel: rgb(12 18 27 / 0.88);
+  --surface: #111a26;
+  --text: #eef3f8;
+  --muted: #aab8c6;
+  --line: #5a6e82;
+  --accent: #f2c46d;
+  --on-accent: #1d1406;
+  --focus: #f2c46d;
+  --backdrop: rgb(0 0 0 / 0.6);
+  --shadow: 0 6px 18px rgb(0 0 0 / 0.55);
+
+  /* The globe: the mark of a place on it, the thin air around it (a decoration, docs/SPEC.md). */
+  --marker: #f2c46d;
+  --marker-edge: #1d1406;
+  --air: #6fb2ff;
+
+  /* A place, in the warm light of a late afternoon (a decoration, said so in the card): the sky from its top down to
+     a pale blue and a warm haze at the horizon, and the glow round the sun; the sand in light and in shade, and the ripples on it; the
+     stone of the monuments in light and in shade, the smooth casing left on a top; the sunlight, the light of the sky
+     and the light the sand throws back; the darkening at the edges of the picture. */
+  --sky-top: #2a67bf;
+  --sky-mid: #8dbbe6;
+  --sky-horizon: #f6d9ab;
+  --sun-glow: #ffd9a0;
+  --sand: #f0bf78;
+  --sand-shade: #cf8f4e;
+  --sand-far: #f0d3a6;
+  --stone: #e2bd86;
+  --stone-shade: #b48653;
+  --casing: #f1e2c4;
+  --sunlight: #ffd9a6;
+  --skylight: #d2d9e6;
+  --bounce: #d8a468;
+  --vignette: rgb(30 15 0 / 0.16);
+
+  /* The space round the globe: its stars (a decoration). */
+  --star: #f4f1e8;
+
+  /* The icon of the app. */
+  --icon-globe: #2f6ea3;
+  --icon-land: #4f8f5b;
+}
